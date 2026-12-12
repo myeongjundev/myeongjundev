@@ -41,3 +41,6 @@ CICIDS2017 데이터로 XGBoost를 평가했습니다. 무작위로 데이터를
 
 **플랜두씨 다이어리** · [인증 설명서](https://github.com/myeongjundev/t07-plando-see-diary/blob/main/docs/T07-AUTH-GUIDE.md) · [저장소](https://github.com/myeongjundev/t07-plando-see-diary)<br>
 React와 Flask로 만든 다이어리에 비밀번호 해싱과 세션 만료·폐기를 구현했습니다. 사용자가 자신의 기록만 조회하고 수정할 수 있도록 계정별로 데이터를 분리했습니다.
+
+**개인 포트폴리오 사이트** · [사이트 보기](https://myeongjundev.github.io/about/) · [소스 코드](https://github.com/myeongjundev/about)<br>
+프로젝트마다 제가 맡은 일과 검증 결과를 정리했습니다. Python으로 공개할 기록을 HTML로 변환해 반응형 사이트를 만들고 GitHub Pages에 배포했습니다.

@@ -1,25 +1,26 @@
-### 김명준 · Myeongjun Kim
+![Myeongjun Kim · Network Engineering | 부산 광안대교의 케이블을 따라 이어지는 네트워크 노드](./assets/busan-network.svg)
 
-서비스를 만들던 경험을 네트워크·보안으로 넓히고 있는 사람입니다.
-지금은 SKT ALEPH 네트워크 보안 과정에 있습니다.
+## 김명준 · 부산 신입 네트워크 엔지니어 지원
 
-[포트폴리오](https://myeongjundev.github.io/about/) · [이력서](https://myeongjundev.github.io/about/resume.html) · [English résumé](https://myeongjundev.github.io/about/resume-en.html)
+패킷과 웹 응답을 대조해 장애 구간을 찾습니다. 네트워크 보안·인프라 운영에도 관심이 있습니다.
 
-<img src="work-strip.png" width="100%" alt="대표작 네 개의 실제 화면. 왼쪽부터 ExplainSOC 결론 카드, 10번 논문의 분할 방식별 성능 비교 차트, CLOV 일정 계획 화면, 플랜두씨 다이어리 로그인 화면.">
+**[포트폴리오](https://myeongjundev.github.io/about/)** · **[이력서](https://myeongjundev.github.io/about/resume.html)** · **[영문 이력서](https://myeongjundev.github.io/about/resume-en.html)**
 
-#### 대표작
+SKT ALEPH 네트워크 보안 과정 수료 · 2026년 11월
 
-| 작업 | 한 줄 | 링크 |
-| --- | --- | --- |
-| **ExplainSOC** · 2026.09 | ‘정확도 99%’ 같은 보안 AI 소개서 숫자가 어떤 시험의 점수인지 확인하고, 판매 업체에 물어볼 질문으로 바꿔 주는 웹 도구 | [앱](https://myeongjundev.github.io/explainsoc/) · [저장소](https://github.com/myeongjundev/explainsoc) |
-| **네트워크 침입 탐지 논문** · 2026.09 | CICIDS2017 2,830,743건에서 XGBoost의 Macro F1이 무작위 분할 0.9979에서 미관측 공격 분할 0.3871로 낮아지는 것을 확인 | [논문](https://github.com/myeongjundev/explainsoc-research/blob/main/output/pdf/T10-research-paper.pdf) · [저장소](https://github.com/myeongjundev/explainsoc-research) |
-| **CLOV** · 2026.06–08 | 4인 팀의 팀장 겸 풀스택 개발자. React와 Spring Boot 서비스를 Docker·Nginx·HTTPS 환경에 배포 | [프론트엔드](https://github.com/Pickeslog/clov-web) · [백엔드](https://github.com/Pickeslog/clov-api) |
-| **플랜두씨 다이어리 인증** · 2026.09 | 비밀번호 저장, 세션 만료·폐기, 계정별 데이터 격리를 구현하고 Render에 배포 | [인증 설명서](https://github.com/myeongjundev/t07-plando-see-diary/blob/main/docs/T07-AUTH-GUIDE.md) · [저장소](https://github.com/myeongjundev/t07-plando-see-diary) |
+### 해담시청 · 방화벽 장애 진단과 차단 해제 검증
 
-#### 다루는 기술
+- **팀 프로젝트**에서 4인 팀을 이끌며 pfSense·OpenVPN 실습망 구성과 통합 시험을 맡았습니다. 캡처한 패킷과 방화벽 규칙을 대조해 허용 대상을 `Echo Reply`에서 `Echo Request`로 고쳤고, 해당 경로에서 **ping 4회 모두 응답**을 받았습니다. [팀 기여 기록](https://github.com/NoBugs-Aleph/aleph-soar-public/blob/adc1ba96aadd63c99e9f672a367baff28f0a0bcc/docs/member-contribution.md)
+- **개인 재현 랩**에서는 두 클라이언트로 포털에 접속했습니다. 차단 대상의 요청만 시간 초과로 끝났고 정상 사용자는 HTTP 200을 받았습니다. 운영자 승인 후 차단을 해제하자 **양쪽 모두 200**을 받았습니다. [pfSense·포털 검증 결과](https://github.com/myeongjundev/haedam-soar-portfolio/blob/91806511c09af2d23d6a5dd56f1ef8b43c0c371e/docs/s10-results-20261110.md)
 
-- 서비스 개발: Java · Spring Boot · React · TypeScript · Flask · MySQL · PostgreSQL · REST API
-- 인증·보안: JWT · OAuth · Argon2id · WebAuthn 패스키 · Graylog · n8n 경보
-- 네트워크: VLAN · 라우팅 · ACL · pfSense
-- 연구·데이터: Python · scikit-learn · XGBoost · SHAP
-- 검증·배포: Playwright · Vitest · GitHub Actions · Docker · Nginx · Ubuntu
+### NetProof · 라우팅과 접근 제어 목록(ACL) 시뮬레이션
+
+실습 목표와 변경 범위를 정하고, Codex가 구현한 코드와 시험 결과를 검토해 병합했습니다. [과제 구현과 검토 기록](https://github.com/myeongjundev/netproof/pull/54)
+
+[공개 데모의 첫 과제](https://netproof-vert.vercel.app/#/fix/fix-01)에서 두 설정 모두 HTTPS를 허용하고 SSH를 막습니다. 하지만 HTTPS만 허용한 설정은 **DNS와 ping까지 막습니다.**
+
+학습용 모델의 [자동 시험](https://github.com/myeongjundev/netproof/blob/0511a3f3f363b069c920e556e20a25b2e54514c8/docs/release-v1.0.md)에는 합성 입력과 저장된 응답을 썼습니다. 실제 pfSense 장비와는 대조하지 않았습니다.
+
+### CLOV · 웹 컨테이너에서 로그인 페이지 404 해결
+
+팀 프로젝트에서 `/login`으로 바로 접속해도 React 화면을 불러오도록 Nginx 설정을 바꾼 PR을 작성해 병합했습니다. 컨테이너를 다시 빌드해 `/login`은 **404에서 200**으로 바뀌고, 없는 정적 파일은 404로 유지되는 것을 확인했습니다. [설정 변경과 경로별 결과](https://github.com/Pickeslog/clov-web/pull/161)

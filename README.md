@@ -44,3 +44,41 @@ React와 Flask로 만든 다이어리에 비밀번호 해싱과 세션 만료·�
 
 **개인 포트폴리오 사이트** · [사이트 보기](https://myeongjundev.github.io/about/) · [소스 코드](https://github.com/myeongjundev/about)<br>
 프로젝트마다 제가 맡은 일과 검증 결과를 정리했습니다. Python으로 공개할 기록을 HTML로 변환해 반응형 사이트를 만들고 GitHub Pages에 배포했습니다.
+
+## 프로젝트에서 고민한 질문들
+
+### 해담시청 · 방화벽 차단은 풀렸는데 왜 복구가 멈췄나요?
+
+개인 재현 랩에서 쓴 pfSense 도구의 `applied_verified` 값은 **차단이 남아 있는지**를 나타냈습니다. 차단을 풀면 `false`가 맞는데, 복구 코드는 이를 실패로 읽고 포털 차단을 풀기 전에 멈췄습니다.
+
+해제 후에는 장비를 다시 조회해 차단 설정·테이블 항목·규칙이 모두 사라져야 다음 단계로 넘어가도록 바꿨습니다. 같은 티켓으로 재시도하자 포털 차단도 풀렸고, 차단 대상과 정상 사용자 모두 HTTP 200을 받았습니다.
+
+[복구가 멈춘 기록과 재시도 결과](https://github.com/myeongjundev/haedam-soar-portfolio/blob/91806511c09af2d23d6a5dd56f1ef8b43c0c371e/docs/s10-results-20261110.md#부분-실패와-원복-재시도) · [해제 성공 조건을 바꾼 코드](https://github.com/myeongjundev/haedam-soar-portfolio/commit/d37287c215e8d964125b621fbb3a396688b4540a)
+
+### NetProof · 44건이 달랐는데 왜 판정 엔진은 그대로 뒀나요?
+
+Batfish와 비교한 모의 통신 1,660건은 허용·차단 결과가 모두 같았습니다. 차단된 1,511건 중 44건은 **어느 단계에서 막혔는지**만 달랐습니다.
+
+두 도구의 결과를 비교하는 표에서 ‘다음 장비로 보내지 못함’을 ‘경로를 찾지 못함’으로 잘못 분류했습니다. Claude가 그 항목만 바꿔 보니 차이가 사라졌습니다. 저는 비교표 수정을 요청했고, Codex가 고친 뒤 두 AI의 재시험 결과에서 불일치가 0건임을 확인하고 병합했습니다.
+
+[한 항목만 바꾼 시험](https://github.com/myeongjundev/netproof/pull/58#issuecomment-6099186098) · [수정 후 재검증](https://github.com/myeongjundev/netproof/pull/58#issuecomment-6099658532)
+
+### CLOV · 친구 두 명을 초대할 때 왜 코드는 하나만 저장하나요?
+
+친구들이 공유할 코드는 방마다 하나면 되지만, **가입 신청은 사람마다 따로** 남아야 합니다. 기존에는 코드를 재발급할 때마다 이전 코드가 DB에 쌓였습니다.
+
+저는 초대 코드 테이블에 `UNIQUE(room_id)` 제약을 두고 재발급 시 같은 행을 갱신하는 PR을 작성해 병합했습니다. 통합 테스트로 재발급 후에도 코드가 한 행만 남는지, 같은 코드로 두 명이 신청하면 신청 두 건이 각각 승인 대기 상태가 되는지 확인했습니다.
+
+[설계 변경 PR](https://github.com/Pickeslog/clov-api/pull/55) · [저장 SQL](https://github.com/Pickeslog/clov-api/blob/51665b8a8457de0608424923e5c08e9a02d97ee4/src/main/resources/mapper/invite/InviteMapper.xml#L17-L27) · [두 경우의 통합 테스트](https://github.com/Pickeslog/clov-api/blob/51665b8a8457de0608424923e5c08e9a02d97ee4/src/test/java/com/korit/clovapi/domain/invite/InviteIntegrationTest.java#L215-L248)
+
+### 플랜두씨 다이어리 · 로그아웃 후 401을 받고도 왜 다시 시험했나요?
+
+처음 401을 받은 요청에는 쿠키가 없었습니다. 쿠키를 빼면 서버가 이전 세션을 폐기하지 않아도 401이 나올 수 있습니다. 그래서 AI가 수집한 기록에서 **같은 쿠키로 보낸 요청**을 비교했습니다. 토큰이 만료되기 전인데도 로그아웃 전에는 200, 후에는 401을 받았습니다.
+
+[처음 시험에서 놓친 조건](https://github.com/myeongjundev/t07-plando-see-diary/blob/80301455b2463520dd010759a83c12139bb4b539/docs/T07-AUTH-GUIDE.md?plain=1#L133-L136) · [같은 쿠키로 비교한 기록](https://github.com/myeongjundev/t07-plando-see-diary/blob/80301455b2463520dd010759a83c12139bb4b539/docs/T07-EVIDENCE/03-logout-replay-blocked.md)
+
+### ExplainSOC · 보안 제품에 점수를 매기지 않고 왜 질문을 만들었나요?
+
+침입 탐지 연구에서 시험 데이터를 나누는 방법에 따라 모델 순위까지 바뀌었습니다. 그래서 저는 제품 소개서에서 빠진 시험 조건을 찾아 구매자가 업체에 물어볼 질문으로 바꾸기로 했습니다. 예를 들어 ‘정확도 99%’라는 문구를 보면 이렇게 묻습니다. **“학습에 없던 공격으로도 시험했나요?”**
+
+[시험 조건별 연구 결과](https://github.com/myeongjundev/explainsoc-research/blob/72b8c68f95382e962b8ad5cff2daf1ca71fc139b/README.md#주요-결과) · [질문을 만드는 방식과 화면](https://github.com/myeongjundev/explainsoc/blob/0456cd6b0edccd1bb5be41a13f9b3ec3b61d7657/README.md#30초-요약)

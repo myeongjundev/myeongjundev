@@ -5,7 +5,7 @@
 패킷과 웹 응답을 대조해 장애 구간을 찾습니다. 네트워크 보안·인프라 운영에도 관심이 있습니다.<br>
 CLOV에서는 4인 팀을 이끌며 React로 화면을, Java와 Spring Boot로 API를 개발했습니다.
 
-**[포트폴리오](https://myeongjundev.github.io/about/)** · **[이력서](https://myeongjundev.github.io/about/resume.html)** · **[영문 이력서](https://myeongjundev.github.io/about/resume-en.html)**
+**[포트폴리오](https://myeongjundev.github.io/about/)** · **[이력서](https://myeongjundev.github.io/about/resume.html)** · **[영문 이력서](https://myeongjundev.github.io/about/resume-en.html)** · **[프로젝트 설계 노트](#프로젝트에서-고민한-질문들)**
 
 SKT ALEPH 네트워크 보안 과정 수료 · 2026년 11월
 
@@ -31,7 +31,7 @@ SKT ALEPH 네트워크 보안 과정 수료 · 2026년 11월
 <img src="work-strip.png" width="100%" alt="대표작 네 개의 실제 화면. 왼쪽부터 ExplainSOC 결론 카드, 10번 논문의 분할 방식별 성능 비교 차트, CLOV 일정 계획 화면, 플랜두씨 다이어리 로그인 화면.">
 
 **ExplainSOC** · [웹 앱](https://myeongjundev.github.io/explainsoc/) · [저장소](https://github.com/myeongjundev/explainsoc)<br>
-보안 AI 제품의 성능표에서 시험 조건을 확인하고, 도입 전에 업체에 물어볼 질문을 정리해 주는 도구를 만들었습니다.
+보안 AI 제품의 성능표에서 빠진 시험 조건을 찾아 업체에 물어볼 질문으로 바꾸는 도구입니다. 제가 앱의 범위와 화면 개선 방향을 정하고, Codex가 설계 초안과 검토를, Claude가 구현과 테스트를 맡았습니다.
 
 **네트워크 침입 탐지 연구** · [논문 PDF](https://github.com/myeongjundev/explainsoc-research/blob/main/output/pdf/T10-research-paper.pdf) · [저장소](https://github.com/myeongjundev/explainsoc-research)<br>
 CICIDS2017 데이터로 XGBoost를 평가했습니다. 무작위로 데이터를 나눴을 때 0.9979였던 Macro F1이 학습에 없던 공격 유형으로 시험하자 0.3871로 낮아졌습니다.
@@ -40,18 +40,29 @@ CICIDS2017 데이터로 XGBoost를 평가했습니다. 무작위로 데이터를
 [React 화면](https://github.com/Pickeslog/clov-web/pull/387)에는 다가오는 생일을 금색 티켓으로 표시했습니다. [Spring Boot API](https://github.com/Pickeslog/clov-api/pull/146)에는 일반 약속과 생일 약속을 구분하는 `planType` 필드를 추가했습니다.
 
 **플랜두씨 다이어리** · [인증 설명서](https://github.com/myeongjundev/t07-plando-see-diary/blob/main/docs/T07-AUTH-GUIDE.md) · [저장소](https://github.com/myeongjundev/t07-plando-see-diary)<br>
-React와 Flask로 만든 다이어리에 비밀번호 해싱과 세션 만료·폐기를 구현했습니다. 사용자가 자신의 기록만 조회하고 수정할 수 있도록 계정별로 데이터를 분리했습니다.
+인증 기능 구현과 자동 시험은 AI에 맡겼습니다. 저는 로그아웃 전후에 같은 쿠키로 보낸 요청과 서로 다른 계정의 자료 접근 결과를 대조했습니다.
 
 **개인 포트폴리오 사이트** · [사이트 보기](https://myeongjundev.github.io/about/) · [소스 코드](https://github.com/myeongjundev/about)<br>
 프로젝트마다 제가 맡은 일과 검증 결과를 정리했습니다. Python으로 공개할 기록을 HTML로 변환해 반응형 사이트를 만들고 GitHub Pages에 배포했습니다.
 
 ## 프로젝트에서 고민한 질문들
 
+아래에서 프로젝트를 선택하면 제가 맡은 일과 확인한 범위를 볼 수 있습니다. 각 질문을 펼치면 답변과 꼬리 질문, 근거가 된 코드와 시험 기록이 나옵니다.
+
+| 설계 노트 | 먼저 살펴볼 질문 |
+|---|---|
+| [해담시청](./projects/haedam/README.md) | ping이 돌아오면 포털도 정상일까요? |
+| [NetProof](./projects/netproof/README.md) | 왜 설정을 바꾼 뒤 다른 통신까지 비교했나요? |
+| [CLOV 백엔드](./projects/clov-api/README.md) | 같은 가입 신청을 동시에 승인하면 DB에는 무엇이 남을까요? |
+| [CLOV 프론트엔드](./projects/clov-web/README.md) | 초대 버튼을 누르는 순간 서버에 신청이 갈까요? |
+| [플랜두씨 다이어리](./projects/plando-see/README.md) | JWT가 아직 유효한데 로그아웃은 어떻게 반영할까요? |
+| [ExplainSOC](./projects/explainsoc/README.md) | 오탐률이 낮아졌는데도 왜 더 많은 공격을 놓쳤을까요? |
+
 ### 해담시청 · 방화벽 차단은 풀렸는데 왜 복구가 멈췄나요?
 
 개인 재현 랩에서 쓴 pfSense 도구의 `applied_verified` 값은 **차단이 남아 있는지**를 나타냈습니다. 차단을 풀면 `false`가 맞는데, 복구 코드는 이를 실패로 읽고 포털 차단을 풀기 전에 멈췄습니다.
 
-해제 후에는 장비를 다시 조회해 차단 설정·테이블 항목·규칙이 모두 사라져야 다음 단계로 넘어가도록 바꿨습니다. 같은 티켓으로 재시도하자 포털 차단도 풀렸고, 차단 대상과 정상 사용자 모두 HTTP 200을 받았습니다.
+수정한 코드에서는 도구가 장비를 다시 조회한 결과를 봅니다. 차단 설정·테이블 항목·규칙이 모두 사라져야 다음 단계로 넘어갑니다. 같은 티켓으로 재시도하자 포털 차단도 풀렸고, 차단 대상과 정상 사용자 모두 HTTP 200을 받았습니다.
 
 [복구가 멈춘 기록과 재시도 결과](https://github.com/myeongjundev/haedam-soar-portfolio/blob/91806511c09af2d23d6a5dd56f1ef8b43c0c371e/docs/s10-results-20261110.md#부분-실패와-원복-재시도) · [해제 성공 조건을 바꾼 코드](https://github.com/myeongjundev/haedam-soar-portfolio/commit/d37287c215e8d964125b621fbb3a396688b4540a)
 
@@ -67,9 +78,17 @@ Batfish와 비교한 모의 통신 1,660건은 허용·차단 결과가 모두 �
 
 친구들이 공유할 코드는 방마다 하나면 되지만, **가입 신청은 사람마다 따로** 남아야 합니다. 기존에는 코드를 재발급할 때마다 이전 코드가 DB에 쌓였습니다.
 
-저는 초대 코드 테이블에 `UNIQUE(room_id)` 제약을 두고 재발급 시 같은 행을 갱신하는 PR을 작성해 병합했습니다. 통합 테스트로 재발급 후에도 코드가 한 행만 남는지, 같은 코드로 두 명이 신청하면 신청 두 건이 각각 승인 대기 상태가 되는지 확인했습니다.
+저는 Claude와 함께 작업한 변경을 PR로 올려 병합했습니다. 초대 코드 테이블에 `UNIQUE(room_id)` 제약을 두고 재발급할 때 같은 행을 갱신합니다. 통합 테스트에서는 재발급해도 한 행만 남는지, 두 사람이 같은 코드로 신청하면 두 건 모두 승인 대기가 되는지 확인했습니다.
 
 [설계 변경 PR](https://github.com/Pickeslog/clov-api/pull/55) · [저장 SQL](https://github.com/Pickeslog/clov-api/blob/51665b8a8457de0608424923e5c08e9a02d97ee4/src/main/resources/mapper/invite/InviteMapper.xml#L17-L27) · [두 경우의 통합 테스트](https://github.com/Pickeslog/clov-api/blob/51665b8a8457de0608424923e5c08e9a02d97ee4/src/test/java/com/korit/clovapi/domain/invite/InviteIntegrationTest.java#L215-L248)
+
+### CLOV · 왜 초대 코드 입력칸만 키우지 않았나요?
+
+입력칸이 눈에 잘 띄지 않는다는 피드백을 받고 방이 하나도 없는 계정으로 확인했습니다. 가장 큰 안내는 ‘방 만들기’였고, 이미 만든 초대 전용 화면으로 가는 버튼은 없었습니다. 그래서 두 선택지를 나란히 두었습니다.
+
+이때 **방이 없는 경우와 즐겨찾기만 비어 있는 경우**를 구분했습니다. 필터를 적용하기 전의 방 목록을 확인해야 기존 사용자에게 신규 안내가 뜨지 않습니다.
+
+[화면 변경과 모바일 확인](https://github.com/Pickeslog/clov-web/pull/344) · [목록을 구분하는 코드](https://github.com/Pickeslog/clov-web/blob/90a919a23fc1d39db767a971607459cb44da2487/src/pages/rooms/RoomList/RoomList.jsx#L146-L166)
 
 ### 플랜두씨 다이어리 · 로그아웃 후 401을 받고도 왜 다시 시험했나요?
 
@@ -79,6 +98,6 @@ Batfish와 비교한 모의 통신 1,660건은 허용·차단 결과가 모두 �
 
 ### ExplainSOC · 보안 제품에 점수를 매기지 않고 왜 질문을 만들었나요?
 
-침입 탐지 연구에서 시험 데이터를 나누는 방법에 따라 모델 순위까지 바뀌었습니다. 그래서 저는 제품 소개서에서 빠진 시험 조건을 찾아 구매자가 업체에 물어볼 질문으로 바꾸기로 했습니다. 예를 들어 ‘정확도 99%’라는 문구를 보면 이렇게 묻습니다. **“학습에 없던 공격으로도 시험했나요?”**
+침입 탐지 연구에서 시험 데이터를 나누는 방법에 따라 모델 순위까지 바뀌었습니다. 그래서 저는 제품 소개서에서 빠진 시험 조건을 찾아 구매자가 업체에 물어볼 질문으로 바꾸기로 했습니다. 예를 들어 시험 데이터를 무작위로 나눴다면 이렇게 묻습니다. **“학습에 없던 공격만 따로 둔 시험 결과도 있습니까?”**
 
 [시험 조건별 연구 결과](https://github.com/myeongjundev/explainsoc-research/blob/72b8c68f95382e962b8ad5cff2daf1ca71fc139b/README.md#주요-결과) · [질문을 만드는 방식과 화면](https://github.com/myeongjundev/explainsoc/blob/0456cd6b0edccd1bb5be41a13f9b3ec3b61d7657/README.md#30초-요약)
